@@ -33,5 +33,5 @@ const GROUP = [
 
   { name: "Caleb Levy",          role: "Graduate Students", url: "https://cmlevy.github.io/" },
   { name: "Theo O’Neill",        role: "Graduate Students", url: "https://theo-oneill.github.io/" },
-  { name: "Annie Gao",           role: "Graduate Students" },
+  { name: "Annie Gao",           role: "Graduate Students", url: "https://annie-bore-gao.github.io" },
 ];
