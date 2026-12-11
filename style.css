@@ -1,0 +1,208 @@
+/* Top-menu layout with the "Midnight Gold" look: deep navy, warm gold accent.
+   Colours and fonts live here; change these to restyle the whole site. */
+:root {
+  --bg: #000000;         /* page background */
+  --text: #e4e7ec;       /* body text */
+  --bright: #e6b866;     /* headings, links, highlights */
+  --muted: #97a1b1;      /* secondary text */
+  --rule: #2a2f38;       /* thin dividing lines */
+  --chip: #161a21;       /* initials circles */
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  font-weight: 300;
+  line-height: 1.7;
+}
+.wrap { max-width: 72rem; margin: 0 auto; padding: 0 clamp(1.5rem, 5vw, 4rem); }  /* max-width sets how much of the page the content spans */
+a { color: var(--bright); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+strong { font-weight: 600; }
+
+/* Top menu */
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid var(--rule);
+  min-height: 3.5rem;
+}
+.topbar-inner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0.25rem 1.5rem; padding-top: 0.9rem; padding-bottom: 0.9rem;
+}
+.brand { color: var(--text); text-decoration: none; font-size: 1.1rem; font-weight: 400; }
+nav { display: flex; gap: 1.5rem; }
+nav a { color: var(--text); text-decoration: none; font-weight: 400; }
+nav a:hover { color: var(--bright); }
+nav a.current { color: var(--bright); font-weight: 600; }
+
+/* Page title */
+.page-title { padding: 3.5rem 0 2rem; }
+h1 {
+  margin: 0; color: var(--text);
+  font-size: clamp(2.2rem, 7vw, 3.25rem); font-weight: 200; line-height: 1.1;
+}
+h1 strong { font-weight: 600; }
+.tagline { margin: 0.6rem 0 0; color: var(--muted); font-weight: 400; }
+
+/* Bio with photo */
+.about::after { content: ""; display: block; clear: both; }
+.about p { margin: 0 0 1.1rem; }
+.portrait {
+  float: right; width: 30%; max-width: 18rem; min-width: 9rem; height: auto;
+  margin: 0.35rem 0 1rem 2.5rem;
+  border-radius: 50%;
+}
+
+h3 {
+  font-size: 0.8rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--bright); margin: 1.75rem 0 0.75rem;
+}
+.muted { color: var(--muted); }
+
+/* Interests & Education */
+.facts {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0 2.5rem;
+  margin-top: 1.5rem; padding-top: 0.5rem; border-top: 1px solid var(--rule);
+}
+.facts ul { margin: 0; padding: 0; list-style: none; }
+.interests li { padding: 0.15rem 0 0.15rem 1.1rem; position: relative; }
+.interests li::before {
+  content: ""; position: absolute; left: 0; top: 0.85em;
+  width: 0.4rem; height: 0.4rem; border-radius: 50%; background: var(--bright);
+}
+.education li { padding: 0.15rem 0 0.6rem; line-height: 1.4; }
+.education strong { color: var(--bright); margin-right: 0.35rem; }
+.education span { color: var(--muted); font-size: 0.95rem; }
+
+/* Icon links under the name on the home page */
+.social { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.15rem; margin-top: 1.1rem; }
+.icon-link { display: inline-flex; color: var(--bright); }
+.icon-link svg { width: 1.7rem; height: 1.7rem; display: block; }
+.icon-link:hover { color: var(--text); }
+
+/* Group */
+.people {
+  list-style: none; margin: 0 0 1rem; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 2.25rem 1.5rem;
+}
+.person { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.9rem; }
+.avatar {
+  display: block; width: 9.5rem; height: 9.5rem; border-radius: 50%; overflow: hidden;
+  background: var(--chip); transition: transform 0.2s;
+}
+a.avatar:hover { transform: scale(1.04); }
+.avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.avatar-empty { display: flex; align-items: flex-end; justify-content: center; border: 1px solid var(--rule); }
+.avatar-empty svg { width: 78%; height: 78%; fill: var(--rule); }
+.person-name { font-weight: 600; line-height: 1.3; }
+.person-meta { color: var(--muted); font-size: 0.9rem; line-height: 1.4; font-weight: 400; margin-top: 0.2rem; }
+#group-list h3 { margin: 2.5rem 0 1.5rem; }
+#group-list h3:first-child { margin-top: 0; }
+
+/* CV */
+.button {
+  display: inline-block; padding: 0.6rem 1.1rem;
+  border: 1px solid var(--bright); border-radius: 0.4rem;
+  text-decoration: none; font-weight: 600;
+}
+.button:hover { background: var(--bright); color: var(--bg); }
+.cv-link { margin: 0.5rem 0 0; }
+
+#footer {
+  margin-top: 4rem; padding-top: 1.25rem; padding-bottom: 2rem;
+  color: var(--muted); font-size: 0.85rem; text-align: center; font-weight: 400;
+}
+
+/* Phones */
+@media (max-width: 36rem) {
+  .page-title { padding: 2.25rem 0 1.5rem; }
+  .portrait { float: none; display: block; width: 9rem; margin: 0 0 1.25rem; }
+  .facts { grid-template-columns: 1fr; }
+}
+
+/* =====================================================================
+   "MIDNIGHT" LOOK — deep navy background, ice-blue accent, geometric
+   headings. These rules sit on top of the layout above; the colours and
+   fonts to change are in the :root block just below.
+   ===================================================================== */
+@font-face { font-family: "Space Grotesk"; src: url("fonts/space-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  --bg: #070b16;
+  --text: #dde5f4;
+  --bright: #7cc4ff;
+  --muted: #8493ad;
+  --rule: #1b2740;
+  --chip: #0f172a;
+  --sans: "Inter", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --display: "Space Grotesk", "Inter", sans-serif;
+}
+body { font-weight: 400; background: radial-gradient(120% 60% at 80% -10%, #14213f 0%, var(--bg) 60%) fixed var(--bg); }
+.topbar { background: color-mix(in srgb, var(--bg) 80%, transparent); backdrop-filter: blur(10px); }
+.brand, nav a { font-family: var(--display); }
+nav a.current { color: var(--bright); }
+h1 { font-family: var(--display); font-weight: 600; letter-spacing: -0.03em; color: #ffffff; }
+h1 strong { font-weight: 600; }
+.tagline { color: var(--bright); font-family: var(--display); font-weight: 500; }
+.icon-link { width: 2.6rem; height: 2.6rem; align-items: center; justify-content: center; border: 1px solid var(--rule); border-radius: 50%; background: var(--chip); color: var(--text); }
+.icon-link svg { width: 1.2rem; height: 1.2rem; }
+.icon-link:hover { border-color: var(--bright); color: var(--bright); }
+.portrait { box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--bright); }
+.about a { text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--bright) 50%, transparent); }
+.about a:hover { border-bottom-color: var(--bright); }
+h3 { font-family: var(--display); letter-spacing: 0.12em; }
+.facts { border: 1px solid var(--rule); border-radius: 0.9rem; padding: 0.75rem 1.75rem 1.5rem; background: color-mix(in srgb, var(--chip) 70%, transparent); margin-top: 2.25rem; }
+.button { border-radius: 999px; background: var(--bright); color: var(--bg); border-color: var(--bright); padding: 0.65rem 1.4rem; }
+.button:hover { background: #ffffff; border-color: #ffffff; }
+.person-name { font-family: var(--display); font-size: 1.05rem; }
+.person-name a { text-decoration: none; }
+.avatar { box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--rule); }
+a.avatar:hover { box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--bright); }
+
+/* =====================================================================
+   "MIDNIGHT GOLD" (softened) — the navy stays in the background only; the
+   accent is a pale gold (--bright), used sparingly: tagline, section labels,
+   years, photo ring, the CV button and links in the bio. Group names
+   are near-white, turning gold on hover.
+   ===================================================================== */
+:root {
+  --bg: #080a12; --text: #e6e8ee; --bright: #d9c59a; --muted: #8d94a6; --rule: #1d2434; --chip: #10141f;   /* --bright is a soft, pale gold */
+  --line: color-mix(in srgb, var(--bright) 45%, transparent);   /* underline under links */
+}
+body { background: radial-gradient(120% 60% at 80% -10%, #111a2e 0%, var(--bg) 60%) fixed var(--bg); }
+.tagline { color: var(--bright); }
+nav a.current { color: var(--bright); }
+nav a:hover { color: #ffffff; }
+
+/* Links in the bio: soft gold text, thin gold underline */
+.about a { color: var(--bright); border-bottom-color: var(--line); }
+.about a:hover { color: #ffffff; border-bottom-color: var(--bright); }
+
+.icon-link:hover { border-color: var(--bright); color: var(--bright); }
+.portrait { box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--line); }
+.button { background: transparent; color: var(--bright); border: 1px solid var(--line); }
+.button:hover { background: var(--bright); color: var(--bg); border-color: var(--bright); }
+
+/* Group page: white names, gold only on hover */
+.person-name a { color: var(--text); }
+.person-name a:hover { color: var(--bright); }
+a.avatar:hover { box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--line); }
+
+/* Hiring notice box on the front page */
+.notice {
+  margin: 1.75rem 0 1.5rem; clear: both; padding: 1rem 1.25rem;
+  border: 1px solid var(--line); border-left: 3px solid var(--bright); border-radius: 0.6rem;
+  background: color-mix(in srgb, var(--chip) 80%, transparent);
+  font-size: 1.02rem; line-height: 1.6;
+}
+.notice strong { color: var(--bright); font-family: var(--display); letter-spacing: 0.02em; margin-right: 0.25rem; }
+.notice a { color: var(--bright); text-decoration: none; border-bottom: 1px solid var(--line); }
+.notice a:hover { color: #ffffff; border-bottom-color: var(--bright); }

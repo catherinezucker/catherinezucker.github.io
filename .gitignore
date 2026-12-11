@@ -1,0 +1,7 @@
+# Working copies and drafts that should not be published
+new-site/
+hugoblox-site/
+old-site/
+
+.DS_Store
+node_modules/
